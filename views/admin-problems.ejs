@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestion des problèmes - Support IT</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img src="/public/logo.svg" alt="Logo" class="logo" />
+      <nav class="main-nav">
+        <a href="/">Accueil</a>
+        <a href="/submit">Cas particulier</a>
+        <a href="/admin">Admin</a>
+        <a href="/admin/logout" class="logout">Déconnexion</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Gestion des problèmes</h1>
+    <p><a class="button" href="/admin/problems/new">Ajouter un problème</a></p>
+    <% if (problems && problems.length) { %>
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Description</th>
+            <th>Solution</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% problems.forEach(function(p){ %>
+            <tr>
+              <td><%= p.id %></td>
+              <td><%= p.title %></td>
+              <td><%= p.description %></td>
+              <td><%= p.solution %></td>
+              <td>
+                <a href="/admin/problems/<%= p.id %>/edit">Éditer</a>
+                <form method="post" action="/admin/problems/<%= p.id %>/delete" style="display:inline" onsubmit="return confirm('Supprimer ce problème ?');">
+                  <button type="submit">Supprimer</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p>Aucun problème trouvé.</p>
+    <% } %>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Support IT – Makepe-Missoke, Douala, Cameroun</p>
+      <p>Contact : <a href="mailto:contact@support-it.local">contact@support-it.local</a> | (+237) 688554774</p>
+    </div>
+  </footer>
+</body>
+</html>

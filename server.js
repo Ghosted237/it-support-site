@@ -44,6 +44,14 @@ function saveSubmission(sub) {
   fs.writeFileSync(SUBMISSIONS_FILE, JSON.stringify(arr, null, 2), 'utf8');
 }
 
+function saveProblems(problems) {
+  try {
+    fs.writeFileSync(SAMPLE_FILE, JSON.stringify(problems, null, 2), 'utf8');
+  } catch (err) {
+    throw err;
+  }
+}
+
 app.get('/', (req, res) => {
   const problems = readJson(SAMPLE_FILE);
   res.render('index', { problems });
@@ -114,6 +122,71 @@ app.get('/admin/logout', (req, res) => {
 app.get('/admin', requireAdmin, (req, res) => {
   const subs = readJson(SUBMISSIONS_FILE);
   res.render('dashboard', { submissions: subs });
+});
+
+// Admin CRUD for sample problems (add / edit / delete)
+app.get('/admin/problems', requireAdmin, (req, res) => {
+  const problems = readJson(SAMPLE_FILE);
+  res.render('admin-problems', { problems });
+});
+
+app.get('/admin/problems/new', requireAdmin, (req, res) => {
+  res.render('admin-problem-form', { problem: {}, action: '/admin/problems/new', isNew: true, error: null });
+});
+
+app.post('/admin/problems/new', requireAdmin, (req, res) => {
+  const { title, description, solution } = req.body;
+  if (!title || !description) {
+    return res.status(400).render('admin-problem-form', { problem: req.body, action: '/admin/problems/new', isNew: true, error: 'Veuillez fournir au moins un titre et une description.' });
+  }
+  const problems = readJson(SAMPLE_FILE);
+  const nextId = problems.length ? Math.max(...problems.map(p => p.id)) + 1 : 1;
+  problems.push({ id: nextId, title, description, solution: solution || '' });
+  try {
+    saveProblems(problems);
+    res.redirect('/admin/problems');
+  } catch (err) {
+    res.status(500).render('admin-problem-form', { problem: req.body, action: '/admin/problems/new', isNew: true, error: 'Impossible d\'enregistrer le problème.' });
+  }
+});
+
+app.get('/admin/problems/:id/edit', requireAdmin, (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const problems = readJson(SAMPLE_FILE);
+  const problem = problems.find(p => p.id === id);
+  if (!problem) return res.redirect('/admin/problems');
+  res.render('admin-problem-form', { problem, action: `/admin/problems/${id}/edit`, isNew: false, error: null });
+});
+
+app.post('/admin/problems/:id/edit', requireAdmin, (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const { title, description, solution } = req.body;
+  if (!title || !description) {
+    const problem = { id, title, description, solution };
+    return res.status(400).render('admin-problem-form', { problem, action: `/admin/problems/${id}/edit`, isNew: false, error: 'Veuillez fournir au moins un titre et une description.' });
+  }
+  const problems = readJson(SAMPLE_FILE);
+  const idx = problems.findIndex(p => p.id === id);
+  if (idx === -1) return res.redirect('/admin/problems');
+  problems[idx] = { id, title, description, solution: solution || '' };
+  try {
+    saveProblems(problems);
+    res.redirect('/admin/problems');
+  } catch (err) {
+    res.status(500).render('admin-problem-form', { problem: { id, title, description, solution }, action: `/admin/problems/${id}/edit`, isNew: false, error: 'Impossible d\'enregistrer le problème.' });
+  }
+});
+
+app.post('/admin/problems/:id/delete', requireAdmin, (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  let problems = readJson(SAMPLE_FILE);
+  problems = problems.filter(p => p.id !== id);
+  try {
+    saveProblems(problems);
+    res.redirect('/admin/problems');
+  } catch (err) {
+    res.status(500).send('Erreur lors de la suppression.');
+  }
 });
 
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

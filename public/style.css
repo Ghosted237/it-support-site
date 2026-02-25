@@ -47,6 +47,9 @@ footer{padding:12px 20px;background:#fff;border-top:1px solid #e2e8f0}
 .card a{color:var(--primary);text-decoration:underline}
 .card a:hover{color:var(--primary-dark)}
 
+/* button groups (horizontal actions) */
+.button-group{display:flex;gap:8px;align-items:center}
+
 /* site footer */
 .site-footer{background:#fff;color:#555;padding:20px 0;border-top:1px solid #e2e8f0}
 .site-footer .container{text-align:center;font-size:14px}
