@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="50" viewBox="0 0 150 50">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4c51bf;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2a2d8f;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="150" height="50" fill="url(#grad)" rx="8"/>
+  <text x="50%" y="55%" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="20" fill="#fff" dominant-baseline="middle" text-anchor="middle">Support IT</text>
+</svg>

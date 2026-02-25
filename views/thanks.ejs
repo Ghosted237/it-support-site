@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Merci - Support IT</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img src="/public/logo.svg" alt="Logo" class="logo" />
+      <nav class="main-nav">
+        <a href="/">Accueil</a>
+        <a href="/submit">Cas particulier</a>
+        <a href="/admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <h1>Merci</h1>
+      <p>Votre problème a été enregistré.</p>
+      <section>
+        <h2>Détails</h2>
+        <% if (sub.nom || sub.prenom) { %>
+          <p><strong>Demandeur :</strong> <%= (sub.prenom ? sub.prenom + ' ' : '') + (sub.nom || '') %></p>
+        <% } %>
+        <p><strong>Titre:</strong> <%= sub.title %></p>
+        <p><strong>Description:</strong> <%= sub.description %></p>
+        <% if (sub.email) { %>
+          <p><strong>Email:</strong> <%= sub.email %></p>
+        <% } %>
+      </section>
+      <a href="/" class="button">Retour à la liste</a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Support IT</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;background:#f7f7f8;color:#222}
+header{background:#1f6feb;color:#fff;padding:18px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0}
+nav a{color:#fff;text-decoration:underline}
+main{padding:20px}
+.problems{list-style:none;padding:0;margin:0}
+.problems li{background:#fff;border:1px solid #e2e8f0;padding:16px;margin-bottom:12px;border-radius:6px}
+.problems h2{margin:0 0 6px;font-size:18px}
+.desc{color:#333}
+.solution{background:#f1f5f9;padding:10px;border-radius:4px}
+.form{max-width:640px;margin-top:12px}
+.form label{display:block;margin-bottom:10px}
+.form input,.form textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:4px}
+.form button{background:#1f6feb;color:#fff;padding:10px 14px;border:none;border-radius:4px}
+.error{color:#c53030}
+footer{padding:12px 20px;background:#fff;border-top:1px solid #e2e8f0}
+
+/* layout helpers */
+:root{--primary:#4c51bf;--primary-dark:#2a2d8f;--accent:#38b2ac;--bg-card:#ffffff;--bg-card-alt:#f7fafc}
+.container{max-width:900px;margin:0 auto;padding:0 16px}
+
+/* header */
+.site-header{background:linear-gradient(90deg, var(--primary), var(--primary-dark));color:#fff}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.main-nav a{margin:0 12px;color:#fff;text-decoration:none;font-weight:500}
+.main-nav a:hover{color:var(--accent)}
+.main-nav a.logout{color:#ffecec}
+
+/* logo in header */
+.logo{height:40px;vertical-align:middle;margin-right:12px}
+
+/* card style for panels */
+.card{background:var(--bg-card);padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-top:20px}
+
+/* problems list */
+.problems li.card{background:var(--bg-card);transition:background 0.3s}
+.problems li.card:nth-child(even){background:var(--bg-card-alt)}
+.problems li.card:hover{background:var(--accent);color:#fff}
+.problems li.card:hover a{color:#fff}
+
+/* buttons */
+.button,.form button{display:inline-block;background:var(--primary);color:#fff;padding:10px 16px;text-decoration:none;border:none;border-radius:4px;cursor:pointer}
+.button:hover,.form button:hover{background:var(--primary-dark)}
+
+/* links inside cards */
+.card a{color:var(--primary);text-decoration:underline}
+.card a:hover{color:var(--primary-dark)}
+
+/* site footer */
+.site-footer{background:#fff;color:#555;padding:20px 0;border-top:1px solid #e2e8f0}
+.site-footer .container{text-align:center;font-size:14px}
+
+/* problems displayed as table */
+.problems-table{width:100%;border-collapse:collapse;margin-top:20px}
+.problems-table th,
+.problems-table td{border:1px solid #e2e8f0;padding:10px;text-align:left}
+.problems-table th{background:var(--primary);color:#fff}
+.problems-table tr:nth-child(even){background:var(--bg-card-alt)}
+.problems-table tr:hover{background:var(--accent);color:#fff}
+
+/* admin dashboard table */
+.dashboard-table{width:100%;border-collapse:collapse;margin-top:20px}
+.dashboard-table th,
+.dashboard-table td{border:1px solid #cbd5e1;padding:8px;text-align:left}
+.dashboard-table th{background:#f1f5f9}

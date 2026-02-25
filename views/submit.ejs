@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Signaler un problème - Support IT</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img src="/public/logo.svg" alt="Logo" class="logo" />
+      <nav class="main-nav">
+        <a href="/">Accueil</a>
+        <a href="/submit">Cas particulier</a>
+        <a href="/admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Déclaration d'un cas particulier</h1>
+    <% if (typeof error !== 'undefined') { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+    <% var formData = (typeof form !== 'undefined' ? form : {}); %>
+    <div class="card">
+      <form method="post" action="/submit" class="form">
+        <label>Nom
+          <input name="nom" value="<%= formData.nom || '' %>" required/>
+        </label>
+        <label>Prénom
+          <input name="prenom" value="<%= formData.prenom || '' %>" required/>
+        </label>
+        <label>Titre du problème
+          <input name="title" value="<%= formData.title || '' %>" required/>
+        </label>
+        <label>Description du problème
+          <textarea name="description" required><%= formData.description || '' %></textarea>
+        </label>
+        <label>Email (optionnel)
+          <input name="email" type="email" value="<%= formData.email || '' %>" />
+        </label>
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Support IT</p>
+    </div>
+  </footer>
+</body>
+</html>

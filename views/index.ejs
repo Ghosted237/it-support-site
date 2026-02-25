@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Support IT - Problèmes et Solutions</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img src="/public/logo.svg" alt="Logo" class="logo" />
+      <nav class="main-nav">
+        <a href="/">Accueil</a>
+        <a href="/submit">Cas particulier</a>
+        <a href="/admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Problèmes et solutions</h1>
+    <% if (problems && problems.length) { %>
+      <table class="problems-table">
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Description</th>
+            <th>Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% problems.forEach(function(p){ %>
+            <tr>
+              <td><%= p.title %></td>
+              <td><%= p.description %></td>
+              <td><%= p.solution %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p>Aucun problème listé pour l'instant.</p>
+    <% } %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Support IT – 123 rue de l'Informatique, Paris, France</p>
+      <p>Contact : <a href="mailto:contact@support-it.local">contact@support-it.local</a> | +33 1 23 45 67 89</p>
+      <p>© 2026 Support IT. Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>

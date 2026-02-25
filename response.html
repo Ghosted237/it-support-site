@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Connexion administrateur - Support IT</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img src="/public/logo.svg" alt="Logo" class="logo" />
+      <h1>Support IT</h1>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <h2>Connexion administrateur</h2>
+      
+      <form method="post" action="/admin/login" class="form">
+        <label>Mot de passe
+          <input type="password" name="password" required />
+        </label>
+        <button type="submit">Se connecter</button>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>© Support IT</p>
+  </footer>
+</body>
+</html>
